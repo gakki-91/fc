@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>我多少岁可以发财 - 趣味测试</title>
+<style>
+/* ==================== 全局重置 ==================== */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  width: 100%; min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ==================== 深色马卡龙渐变色背景 ==================== */
+body {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 30%, #1a1a2e 50%, #2d1b3d 70%, #1e1a2a 100%);
+  background-attachment: fixed;
+  position: relative;
+}
+/* 马卡龙色系的柔光装饰光晕 */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 600px 400px at 10% 20%, rgba(255,181,194,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 500px at 85% 30%, rgba(201,177,255,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 600px at 50% 80%, rgba(181,234,215,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 300px 300px at 20% 70%, rgba(255,218,193,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 400px at 75% 75%, rgba(181,216,235,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.bg-orb { position:fixed; border-radius:50%; pointer-events:none; z-index:0;
+  filter: blur(60px); opacity:0.12; animation: orbFloat 12s ease-in-out infinite alternate; }
+.bg-orb:nth-child(1) { width:280px; height:280px; top:5%; left:8%; background:#FFB5C2; animation-delay:0s; }
+.bg-orb:nth-child(2) { width:240px; height:240px; top:60%; right:5%; background:#C9B1FF; animation-delay:3s; }
+.bg-orb:nth-child(3) { width:200px; height:200px; bottom:10%; left:15%; background:#B5EAD7; animation-delay:6s; }
+.bg-orb:nth-child(4) { width:260px; height:260px; top:25%; right:20%; background:#FFDAC1; animation-delay:9s; }
+.bg-orb:nth-child(5) { width:180px; height:180px; top:75%; left:60%; background:#B5D8EB; animation-delay:2s; }
+@keyframes orbFloat {
+  0%   { transform: translate(0,0) scale(1); }
+  100% { transform: translate(30px,-20px) scale(1.1); }
+}
+
+/* ==================== 毛玻璃卡片 ==================== */
+.glass {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* ==================== 主容器 ==================== */
+.app-wrapper {
+  position: relative; z-index: 1;
+  max-width: 640px; margin: 0 auto;
+  min-height: 100vh; padding: 20px 16px 80px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+
+/* ==================== 页码切换 ==================== */
+.page { display: none; width: 100%; }
+.page.active { display: flex; flex-direction: column; align-items: center; }
+
+/* ==================== 公共：页脚免责声明 ==================== */
+.footer-disclaimer {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  text-align: center; padding: 12px 16px;
+  font-size: 12px; color: rgba(255,215,0,0.45);
+  background: linear-gradient(transparent, rgba(26,26,46,0.85) 40%);
+  letter-spacing: 1px;
+}
+.footer-disclaimer::before { content: "⚠️ "; }
+
+/* ==================== 颜色变量（金色系主色） ==================== */
+:root {
+  --gold: #FFD700;
+  --gold-light: #FFE44D;
+  --gold-dark: #C5A600;
+  --gold-glow: rgba(255,215,0,0.3);
+  --text-primary: #f0e6d3;
+  --text-secondary: rgba(240,230,211,0.7);
+}
+
+/* ==================== 第1页：开始页 ==================== */
+#page-start .hero-icon { font-size: 72px; margin-bottom: 8px; animation: heroBounce 2s ease-in-out infinite; }
+@keyframes heroBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+#page-start h1 {
+  font-size: 36px; font-weight: 800; color: var(--gold);
+  text-align: center; text-shadow: 0 0 40px var(--gold-glow);
+  margin-bottom: 12px; line-height: 1.3;
+}
+#page-start .subtitle {
+  font-size: 15px; color: var(--text-secondary);
+  text-align: center; margin-bottom: 10px; line-height: 1.6;
+}
+#page-start .info-card {
+  width: 100%; padding: 20px 24px; margin: 16px 0 28px;
+}
+#page-start .info-card p {
+  color: var(--text-secondary); font-size: 13px;
+  line-height: 1.8; text-align: center;
+}
+ #page-start .info-card p span { color: var(--gold); font-weight: 600; }
+ 
+/* ==================== 密匙输入框 ==================== */
+.secret-key-area {
+  width: 100%; margin: -8px 0 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.secret-key-area label {
+  font-size: 13px; color: var(--text-secondary); letter-spacing: 0.5px;
+}
+.secret-key-area .key-input-wrapper {
+  display: flex; align-items: center; gap: 8px; width: 100%; max-width: 280px;
+}
+.secret-key-area input[type="password"] {
+  flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,215,0,0.2);
+  background: rgba(255,255,255,0.06); color: var(--text-primary); font-size: 14px;
+  outline: none; transition: border-color 0.25s;
+}
+.secret-key-area input[type="password"]:focus {
+  border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow);
+}
+.secret-key-area input[type="password"]::placeholder { color: rgba(255,255,255,0.2); }
+.secret-key-area .key-error {
+  font-size: 12px; color: #FF6B6B; min-height: 18px; transition: opacity 0.3s;
+  opacity: 0;
+}
+.secret-key-area .key-error.show { opacity: 1; }
+
+ .btn-start {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 48px; border: none; border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #1a1a2e; font-size: 20px; font-weight: 700;
+  cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 4px 24px var(--gold-glow);
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--gold-glow); }
+.btn-start:active { transform: translateY(0); }
+
+/* ==================== 第2页：答题页 ==================== */
+.progress-wrapper { width: 100%; margin-bottom: 24px; }
+.progress-info {
+  display: flex; justify-content: space-between;
+  font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;
+}
+.progress-info span:last-child { color: var(--gold); font-weight: 600; }
+.progress-bar-bg {
+  width: 100%; height: 6px; border-radius: 3px;
+  background: rgba(255,255,255,0.1); overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%; width: 0%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  transition: width 0.5s ease;
+}
+
+.question-card {
+  width: 100%; padding: 28px 24px;
+  animation: fadeSlideIn 0.6s ease;
+}
+@keyframes fadeSlideIn {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.question-number {
+  font-size: 13px; color: var(--gold); font-weight: 600;
+  margin-bottom: 12px; letter-spacing: 1px;
+}
+.question-text {
+  font-size: 18px; color: var(--text-primary); font-weight: 600;
+  margin-bottom: 20px; line-height: 1.6;
+}
+.options-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.option-item {
+  padding: 14px 18px; border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-primary); font-size: 14px;
+  cursor: pointer; transition: all 0.25s;
+  display: flex; align-items: center; gap: 12px;
+}
+.option-item .option-label {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,215,0,0.12); color: var(--gold);
+  font-weight: 700; font-size: 13px; flex-shrink: 0;
+}
+.option-item:hover {
+  background: rgba(255,215,0,0.08);
+  border-color: rgba(255,215,0,0.25);
+  transform: translateX(4px);
+}
+.option-item.selected {
+  background: rgba(255,215,0,0.12);
+  border-color: var(--gold);
+  box-shadow: 0 0 16px var(--gold-glow);
+}
+
+/* ==================== 第3页：结果页 ==================== */
+.result-card {
+  width: 100%; padding: 32px 24px; text-align: center;
+  animation: fadeSlideIn 0.8s ease;
+}
+.result-emoji { font-size: 72px; margin-bottom: 8px; }
+.result-age {
+  font-size: 40px; font-weight: 800; color: var(--gold);
+  text-shadow: 0 0 40px var(--gold-glow);
+  margin-bottom: 4px;
+}
+.result-label {
+  font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;
+}
+.result-title {
+  font-size: 22px; font-weight: 700; color: var(--text-primary);
+  margin-bottom: 16px;
+}
+.result-desc {
+  font-size: 14px; color: var(--text-secondary);
+  line-height: 1.8; text-align: left; margin-bottom: 20px;
+  padding: 16px 18px; border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  border-left: 3px solid var(--gold);
+}
+.result-score {
+  font-size: 14px; color: var(--text-secondary); margin-bottom: 24px;
+}
+.result-score strong { color: var(--gold); font-size: 18px; }
+
+.btn-restart {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 32px; border: 2px solid var(--gold); border-radius: 50px;
+  background: transparent; color: var(--gold); font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: all 0.25s;
+  margin-top: 4px;
+}
+.btn-restart:hover { background: rgba(255,215,0,0.1); transform: translateY(-2px); }
+
+/* ==================== 5维分析区 ==================== */
+.analysis-section {
+  width: 100%; margin-top: 20px; padding: 24px;
+  animation: fadeSlideIn 1s ease;
+}
+.analysis-section h3 {
+  color: var(--gold); font-size: 17px; margin-bottom: 16px;
+  text-align: center;
+}
+.analysis-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; margin-bottom: 10px;
+  border-radius: 12px; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.analysis-item .dim-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.analysis-item .dim-content { flex:1; }
+.analysis-item .dim-name  { font-size: 13px; color: var(--gold); font-weight: 600; margin-bottom: 3px; }
+.analysis-item .dim-text  { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+/* ==================== 飘落图标庆祝特效 ==================== */
+.confetti-container {
+  position: fixed; inset: 0; z-index: 200;
+  pointer-events: none; overflow: hidden;
+}
+.confetti-piece {
+  position: absolute; top: -40px;
+  font-size: 22px; animation: confettiFall linear forwards;
+  opacity: 0.85;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.9; }
+  80%  { opacity: 0.7; }
+  100% { transform: translateY(105vh) rotate(720deg) scale(0.4); opacity: 0; }
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 480px) {
+  .app-wrapper { padding: 16px 12px 80px; }
+  #page-start h1 { font-size: 28px; }
+  .question-text { font-size: 16px; }
+  .option-item { padding: 12px 14px; font-size: 13px; }
+  .result-age { font-size: 32px; }
+  .result-emoji { font-size: 56px; }
+  .btn-start { padding: 14px 36px; font-size: 17px; }
+  .analysis-item { padding: 10px 12px; }
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.2); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="bg-orb"></div><div class="bg-orb"></div>
+<div class="bg-orb"></div><div class="bg-orb"></div><div class="bg-orb"></div>
+
+<div class="app-wrapper" id="app">
+
+  <!-- ===== 第1页：开始 ===== -->
+  <div class="page active" id="page-start">
+    <div class="hero-icon">💰</div>
+    <h1 id="test-title">我多少岁可以发财</h1>
+    <p class="subtitle" id="test-subtitle">45道趣味选择题，揭示你的「财富年龄密码」</p>
+    <div class="glass info-card">
+      <p>
+        📋 共 <span id="info-total-q">45</span> 题 · 每题 <span>5</span> 个选项<br>
+        ⏱ 约 <span>3-5</span> 分钟 · 结果仅供参考
+      </p>
+    </div>
+    <div class="secret-key-area">
+      <label for="secret-input">🔑 请输入密匙</label>
+      <div class="key-input-wrapper">
+        <input type="password" id="secret-input" placeholder="输入密码后开始测试" autocomplete="off">
+      </div>
+      <div class="key-error" id="key-error">密匙错误，请重试</div>
+    </div>
+    <button class="btn-start" onclick="handleStart()">开始测试 🚀</button>
+  </div>
+
+  <!-- ===== 第2页：答题 ===== -->
+  <div class="page" id="page-quiz">
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span id="progress-label">第 1 / 45 题</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+    <div class="glass question-card" id="question-card">
+      <div class="question-number" id="q-number">第 1 题</div>
+      <div class="question-text" id="q-text">加载中...</div>
+      <ul class="options-list" id="q-options"></ul>
+    </div>
+  </div>
+
+  <!-- ===== 第3页：结果 ===== -->
+  <div class="page" id="page-result">
+    <div class="glass result-card" id="result-card">
+      <div class="result-emoji" id="r-emoji">🎉</div>
+      <div class="result-age" id="r-age">30岁</div>
+      <div class="result-label">是你财务自由的预估年龄 🎯</div>
+      <div class="result-title" id="r-title">稳健前行派</div>
+      <div class="result-desc" id="r-desc">描述加载中...</div>
+      <div class="result-score">
+        综合得分 <strong id="r-score">0</strong> / 40 ·
+        <span id="r-tier-label">T1</span>
+      </div>
+      <button class="btn-restart" onclick="restartQuiz()">🔄 再测一次</button>
+    </div>
+    <div class="glass analysis-section" id="analysis-section">
+      <h3>🔍 五维分析：为什么是这个结果</h3>
+      <div id="analysis-list"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-disclaimer">仅供娱乐参考</div>
+
+<script>
+/* =============================================================
+   动态数据集中管理区 —— 仅需修改此区域变量即可复用
+   ============================================================= */
+
+/* ----- 测试元信息 ----- */
+const TEST_TITLE   = '我多少岁可以发财';
+ const TEST_SUBTITLE = '45道趣味选择题，揭示你的「财富年龄密码」';
+/* ----- 密匙（设空字符串''则无需验证）----- */
+const SECRET_KEY = '';
+/* ============================================================= */
+
+
+/* ----- 结果档位（归一化 0-40 → 5 档）----- */
+const RESULT_TIERS = [
+  { min:0, max:8,  emoji:'🧓', age:'50岁以后',    title:'晚年富贵型',
+    desc:'你属于厚积薄发型，财富来得比较晚但胜在稳定。你性格谨慎、厌恶风险，更倾向于通过长期储蓄和稳健投资积累财富。虽然爆发力不足，但只要坚持，晚年富足无忧不是问题。建议适当增加风险投资配置，或许能提前激活你的财富密码。',
+    analyses:[
+      ['💼','财商观念','你的财务观念偏保守，更看重安全性而非收益性。这让你不容易亏钱，但也错过了很多增值机会。'],
+      ['🧠','风险偏好','你非常厌恶风险，宁愿把钱存银行也不愿尝试投资。这种态度在年轻时可能会让你落后于通胀。'],
+      ['🎯','行动力','你倾向于"想好了再行动"，有时会因过度谨慎而错失良机。建议设定小目标逐步突破舒适区。'],
+      ['🤝','人脉资源','你不擅长主动拓展社交圈，很多机会来自被动等待。财富往往和信息差有关，适当拓展人脉会有帮助。'],
+      ['📈','学习迭代','你对新事物的学习节奏较慢，习惯用熟悉的方式赚钱。尝试拥抱新工具和新赛道，可能会打开新世界。'],
+    ]},
+  { min:9, max:16, emoji:'🧔', age:'40-50岁',     title:'中年发力型',
+    desc:'你的人生轨迹是典型的"先苦后甜"。30岁前后可能还在摸索方向，但凭借持续积累和阅历增长，在40岁后逐渐迎来事业的黄金期。你对金钱有基本的规划意识，但有时缺乏果断执行的勇气。',
+    analyses:[
+      ['💼','财商观念','你有基本的理财意识，但缺乏系统性的财务规划，收入结构相对单一，主要依赖工资收入。'],
+      ['🧠','风险偏好','你偏中庸，偶尔尝试投资但不敢下重注。这种风格不会大起大落，但也难以实现财富跨越。'],
+      ['🎯','行动力','你执行力尚可，但在重大决策时容易犹豫。建议在专业领域深耕，建立核心竞争力。'],
+      ['🤝','人脉资源','你有一些稳定的社交圈，但多为同质化圈子。跨行业的人脉积累不足，限制了信息获取广度。'],
+      ['📈','学习迭代','你愿意学习但不够持续，通常是"三分钟热度"。建立持续学习的习惯是加速财富积累的关键。'],
+    ]},
+  { min:17,max:24, emoji:'😎', age:'30-40岁',     title:'黄金赛道型',
+    desc:'你具备了不错的财商和行动力，在30岁到40岁之间大概率能抓住一波机会实现财富突破。你对市场机会有敏锐的嗅觉，也愿意为此付出努力。不过偶尔会因过于自信而忽略风险控制。',
+    analyses:[
+      ['💼','财商观念','你有较好的财务规划能力，懂得资产配置和被动收入的重要性，理财意识在同龄人中属于前列。'],
+      ['🧠','风险偏好','你敢于在机会来临时下注，具备一定的风险识别能力。偶尔过于乐观，建议保留安全垫。'],
+      ['🎯','行动力','你行动力强，敢于尝试新方向，这种特质让你比大多数人更容易抓住风口。'],
+      ['🤝','人脉资源','你善于社交，能接触到不同领域的人。利用好人脉杠杆，可以获得更多优质信息与合作机会。'],
+      ['📈','学习迭代','你有较强的学习能力，愿意接受新事物。保持这种状态，持续迭代认知，是你最大的竞争优势。'],
+    ]},
+  { min:25,max:32, emoji:'🤑', age:'25-30岁',     title:'年少有为型',
+    desc:'你很可能在25到30岁之间就实现财务上的重要突破！你对财富有超出同龄人的认知，执行力强，敢于在别人犹豫时果断出手。你天生对商业机会敏感，善于利用杠杆放大收益。注意把控好节奏，防止"赚得快亏得也快"。',
+    analyses:[
+      ['💼','财商观念','你的财务认知远超同龄人，懂得钱生钱的逻辑，对复利、杠杆、资产配置有自己独到的理解。'],
+      ['🧠','风险偏好','你敢于承担可控风险，善于计算风险收益比。这种特质让你能抓住大多数人不敢碰的机会。'],
+      ['🎯','行动力','你行动力极强，想到就去做。这种执行力在职场和创业中都是极大的优势。'],
+      ['🤝','人脉资源','你能链接到高质量人脉资源，善于借力。社交能力和价值交换意识是你快速成长的重要助力。'],
+      ['📈','学习迭代','你保持高频的学习和迭代，对趋势有敏锐的洞察力。这是你最重要的核心竞争力，请继续保持。'],
+    ]},
+  { min:33,max:40, emoji:'👑', age:'25岁之前',    title:'天选财富人',
+    desc:'恭喜！你是万里挑一的财富体质！你很年轻就能实现财务独立甚至财富自由。你拥有极强的商业嗅觉、风险判断力和执行力，同时具备持续学习和迭代的能力。你很可能成为同龄人中的财富标杆。唯一需要注意的是保持谦逊，财富来得太快要警惕心态失衡。',
+    analyses:[
+      ['💼','财商观念','你的财商水平在顶尖梯队，深谙资产配置、复利效应和被动收入的精髓，在金钱管理上有超龄的成熟。'],
+      ['🧠','风险偏好','你懂得在正确时机下重注，风险控制意识也相当成熟。这种平衡能力是顶级投资者的特质。'],
+      ['🎯','行动力','你不但敢想更敢做，且能快速从失败中学习。这种极致的行动力是你远超同龄人的核心原因。'],
+      ['🤝','人脉资源','你能够吸引和连接高价值人脉，善于资源整合。你的圈子为你提供了源源不断的机会和信息。'],
+      ['📈','学习迭代','你把学习和成长当成习惯，始终走在趋势前沿。持续进化是你的底层能力，也是最可怕的竞争力。'],
+    ]},
+];
+
+/* ----- 45 道题目（每题 5 选项，分值 1-5）----- */
+const QUESTIONS = [
+  { text:'你每个月的储蓄习惯是？', options:[
+      {label:'A',text:'月光族，存不下钱',score:1},{label:'B',text:'偶尔存一点，看心情',score:2},
+      {label:'C',text:'每月固定存 10%-20%',score:3},{label:'D',text:'每月存 30%-50%',score:4},
+      {label:'E',text:'收入一半以上都存下来',score:5}]},
+  { text:'看到新的投资机会，你的第一反应是？', options:[
+      {label:'A',text:'肯定是骗人的，远离',score:1},{label:'B',text:'等别人先试试看',score:2},
+      {label:'C',text:'先了解了解再说',score:3},{label:'D',text:'研究一下可行就投',score:4},
+      {label:'E',text:'快速分析，立即出手',score:5}]},
+  { text:'你对"借钱投资/创业"的看法？', options:[
+      {label:'A',text:'坚决不借钱，风险太大',score:1},{label:'B',text:'少量借但很焦虑',score:2},
+      {label:'C',text:'看项目，好的可以适度杠杆',score:3},{label:'D',text:'合理杠杆是财富加速器',score:4},
+      {label:'E',text:'杠杆用得越狠赚得越快',score:5}]},
+  { text:'你在工作中更倾向于？', options:[
+      {label:'A',text:'做好本职工作就行',score:1},{label:'B',text:'偶尔多做但不太拼',score:2},
+      {label:'C',text:'努力做到最好争取晋升',score:3},{label:'D',text:'主业副业双线发展',score:4},
+      {label:'E',text:'创业才是最终出路',score:5}]},
+  { text:'你的日常消费习惯是？', options:[
+      {label:'A',text:'看到喜欢的就买不看价格',score:1},{label:'B',text:'想买就买但会稍微考虑',score:2},
+      {label:'C',text:'做预算按计划消费',score:3},{label:'D',text:'精打细算注重性价比',score:4},
+      {label:'E',text:'极简主义只买必要的',score:5}]},
+  { text:'遇到不懂的理财概念你会？', options:[
+      {label:'A',text:'跳过，不想费脑子',score:1},{label:'B',text:'简单搜一下了解大致',score:2},
+      {label:'C',text:'认真查资料搞明白',score:3},{label:'D',text:'深入研究并做笔记',score:4},
+      {label:'E',text:'学完后分享给朋友',score:5}]},
+  { text:'你对股票/基金等投资的态度？', options:[
+      {label:'A',text:'完全不碰，风险太高',score:1},{label:'B',text:'只买货币基金或国债',score:2},
+      {label:'C',text:'定投指数基金长期持有',score:3},{label:'D',text:'主动管理配置多种资产',score:4},
+      {label:'E',text:'All in！敢拼才会赢',score:5}]},
+  { text:'你的社交圈子主要来自？', options:[
+      {label:'A',text:'几乎没有社交',score:1},{label:'B',text:'仅限家人和发小',score:2},
+      {label:'C',text:'同事和同学为主',score:3},{label:'D',text:'各行业朋友都有一些',score:4},
+      {label:'E',text:'高质量人脉圈经常链接',score:5}]},
+  { text:'面对职业瓶颈时你通常会？', options:[
+      {label:'A',text:'忍着等环境变好',score:1},{label:'B',text:'发发牢骚但不动',score:2},
+      {label:'C',text:'主动学习新技能',score:3},{label:'D',text:'寻找跳槽或转行机会',score:4},
+      {label:'E',text:'自己干创造新赛道',score:5}]},
+  { text:'你认为"运气"在致富中占多大比重？', options:[
+      {label:'A',text:'90%以上命里有时终须有',score:1},{label:'B',text:'70%左右运气很重要',score:2},
+      {label:'C',text:'各占一半努力也很重要',score:3},{label:'D',text:'30%左右主要还是靠实力',score:4},
+      {label:'E',text:'10%以下事在人为',score:5}]},
+  { text:'你的日常信息获取渠道是？', options:[
+      {label:'A',text:'刷短视频有什么看什么',score:1},{label:'B',text:'朋友圈和公众号',score:2},
+      {label:'C',text:'专业资讯App和财经媒体',score:3},{label:'D',text:'付费社群和行业报告',score:4},
+      {label:'E',text:'一手资料+深度研报',score:5}]},
+  { text:'你对"副业"的看法是？', options:[
+      {label:'A',text:'没必要，太累了',score:1},{label:'B',text:'想过但一直没行动',score:2},
+      {label:'C',text:'在做但收入不高',score:3},{label:'D',text:'副业收入已超过主业',score:4},
+      {label:'E',text:'同时运营多个收入管道',score:5}]},
+  { text:'你怎样看待"试错成本"？', options:[
+      {label:'A',text:'害怕失败尽量不试错',score:1},{label:'B',text:'可以试但只花小钱',score:2},
+      {label:'C',text:'合理试错控制风险',score:3},{label:'D',text:'敢于投入相信回报',score:4},
+      {label:'E',text:'试错是成长的必经之路',score:5}]},
+  { text:'你每天花在自我提升上的时间？', options:[
+      {label:'A',text:'几乎没有',score:1},{label:'B',text:'10-20分钟',score:2},
+      {label:'C',text:'30分钟到1小时',score:3},{label:'D',text:'1-2小时',score:4},
+      {label:'E',text:'2小时以上',score:5}]},
+  { text:'有一笔意外之财（10万元），你会？', options:[
+      {label:'A',text:'马上去旅游或买包犒劳自己',score:1},{label:'B',text:'存银行吃利息',score:2},
+      {label:'C',text:'一部分花掉一部分存起来',score:3},{label:'D',text:'全部用来投资理财',score:4},
+      {label:'E',text:'作为启动资金去创业或投资',score:5}]},
+  { text:'你是否有记账的习惯？', options:[
+      {label:'A',text:'从不记账记不清花多少',score:1},{label:'B',text:'偶尔记一下',score:2},
+      {label:'C',text:'只记大额支出',score:3},{label:'D',text:'每天记账但不是很细',score:4},
+      {label:'E',text:'每一笔都记录并定期复盘',score:5}]},
+  { text:'你对"人脉就是钱脉"的看法？', options:[
+      {label:'A',text:'不信靠自己最实在',score:1},{label:'B',text:'有一定道理但不绝对',score:2},
+      {label:'C',text:'认可但不知道怎么经营',score:3},{label:'D',text:'赞同且一直在拓展人脉',score:4},
+      {label:'E',text:'深信不疑人脉是最大资产',score:5}]},
+  { text:'你更倾向于哪种收入模式？', options:[
+      {label:'A',text:'稳定月薪就够了',score:1},{label:'B',text:'月薪+年终奖',score:2},
+      {label:'C',text:'工资+理财收益',score:3},{label:'D',text:'多元收入：工资+投资+副业',score:4},
+      {label:'E',text:'被动收入覆盖所有开支',score:5}]},
+  { text:'你是否愿意为优质信息付费？', options:[
+      {label:'A',text:'不愿意网上免费的够用',score:1},{label:'B',text:'偶尔花几十块买课程',score:2},
+      {label:'C',text:'愿意为有用的知识付费',score:3},{label:'D',text:'经常参加付费社群和课程',score:4},
+      {label:'E',text:'愿意花大价钱买顶级资源',score:5}]},
+  { text:'面对高风险高回报的机会你会？', options:[
+      {label:'A',text:'直接拒绝安全第一',score:1},{label:'B',text:'观望等别人试水',score:2},
+      {label:'C',text:'做风险评估后决定',score:3},{label:'D',text:'拿出一部分钱赌一把',score:4},
+      {label:'E',text:'评估后勇敢全力投入',score:5}]},
+  { text:'你对自己的职业规划清晰吗？', options:[
+      {label:'A',text:'走一步看一步',score:1},{label:'B',text:'大概知道方向但没细想',score:2},
+      {label:'C',text:'有1-3年短期规划',score:3},{label:'D',text:'有3-5年中期规划',score:4},
+      {label:'E',text:'有清晰的10年长期规划',score:5}]},
+  { text:'你是否有过"豁出去了"的冒险经历？', options:[
+      {label:'A',text:'从来没有一直都求稳',score:1},{label:'B',text:'很少偶尔冲动一下',score:2},
+      {label:'C',text:'有过一两次大胆尝试',score:3},{label:'D',text:'经常做一些有挑战的事',score:4},
+      {label:'E',text:'人生就是一场冒险',score:5}]},
+  { text:'你对"延迟满足"的接受度如何？', options:[
+      {label:'A',text:'忍不住想要就要立刻得到',score:1},{label:'B',text:'有时能忍有时忍不住',score:2},
+      {label:'C',text:'为了大目标可以忍耐',score:3},{label:'D',text:'非常擅长延迟满足',score:4},
+      {label:'E',text:'延迟满足是我的生存法则',score:5}]},
+  { text:'你的睡眠和作息习惯是？', options:[
+      {label:'A',text:'熬夜到两三点是常态',score:1},{label:'B',text:'经常12点以后睡',score:2},
+      {label:'C',text:'基本规律偶尔熬夜',score:3},{label:'D',text:'作息规律每天7-8小时',score:4},
+      {label:'E',text:'早睡早起精力管理很好',score:5}]},
+  { text:'你通常如何处理负面情绪？', options:[
+      {label:'A',text:'暴饮暴食或疯狂购物',score:1},{label:'B',text:'找朋友吐槽',score:2},
+      {label:'C',text:'运动或做喜欢的事调节',score:3},{label:'D',text:'分析原因并解决问题',score:4},
+      {label:'E',text:'通过冥想/写作自我消化',score:5}]},
+  { text:'你对新兴事物（AI、Web3等）的态度？', options:[
+      {label:'A',text:'不关心和我没关系',score:1},{label:'B',text:'知道但懒得了解',score:2},
+      {label:'C',text:'会关注但不太深入',score:3},{label:'D',text:'主动学习和尝试使用',score:4},
+      {label:'E',text:'深入研究并寻找机会',score:5}]},
+  { text:'你是否有可操作的年度目标？', options:[
+      {label:'A',text:'没有目标过一天算一天',score:1},{label:'B',text:'有大概想法但没写下来',score:2},
+      {label:'C',text:'有明确目标但执行打折',score:3},{label:'D',text:'有目标且拆解到每月',score:4},
+      {label:'E',text:'目标清晰并每日复盘进度',score:5}]},
+  { text:'你认为自己最大的优势是？', options:[
+      {label:'A',text:'老实本分安安稳稳',score:1},{label:'B',text:'人好朋友多',score:2},
+      {label:'C',text:'肯吃苦能坚持',score:3},{label:'D',text:'脑子活学东西快',score:4},
+      {label:'E',text:'既有远见又能执行',score:5}]},
+  { text:'你对"财富自由"的定义是？', options:[
+      {label:'A',text:'有几百万够养老',score:1},{label:'B',text:'千万级别的资产',score:2},
+      {label:'C',text:'被动收入覆盖基础生活',score:3},{label:'D',text:'想买什么买什么',score:4},
+      {label:'E',text:'拥有可以改变世界的力量',score:5}]},
+  { text:'你如何管理自己的时间？', options:[
+      {label:'A',text:'没什么规划随意过',score:1},{label:'B',text:'大致有个安排',score:2},
+      {label:'C',text:'用To-Do List管理',score:3},{label:'D',text:'时间块管理高效利用',score:4},
+      {label:'E',text:'以分钟为单位规划日程',score:5}]},
+  { text:'你遇到困难时首先会？', options:[
+      {label:'A',text:'逃避或拖延',score:1},{label:'B',text:'向别人求助',score:2},
+      {label:'C',text:'自己想办法解决',score:3},{label:'D',text:'制定方案立即行动',score:4},
+      {label:'E',text:'从中找机会化危为机',score:5}]},
+  { text:'你是否有持续输出内容的习惯？', options:[
+      {label:'A',text:'从不输出只看',score:1},{label:'B',text:'偶尔发发朋友圈',score:2},
+      {label:'C',text:'有自己的公众号或视频号',score:3},{label:'D',text:'定期更新有一定粉丝',score:4},
+      {label:'E',text:'输出已成为个人IP的一部分',score:5}]},
+  { text:'你在团队中通常扮演什么角色？', options:[
+      {label:'A',text:'执行者叫我做什么就做什么',score:1},{label:'B',text:'配合者协助大家完成任务',score:2},
+      {label:'C',text:'协调者组织大家一起推进',score:3},{label:'D',text:'推动者带动团队向前冲',score:4},
+      {label:'E',text:'领导者定方向拿结果',score:5}]},
+  { text:'你如何处理"不确定性"？', options:[
+      {label:'A',text:'非常焦虑一定确定才安心',score:1},{label:'B',text:'有点不安但能接受',score:2},
+      {label:'C',text:'保持开放心态面对',score:3},{label:'D',text:'拥抱不确定性其中藏着机会',score:4},
+      {label:'E',text:'主动创造不确定性来打破常规',score:5}]},
+  { text:'你对保险的态度是？', options:[
+      {label:'A',text:'都是骗人的不买',score:1},{label:'B',text:'公司交社保就够了',score:2},
+      {label:'C',text:'买了医疗和意外险',score:3},{label:'D',text:'配置了全面的保险方案',score:4},
+      {label:'E',text:'除了保险还做风险对冲',score:5}]},
+  { text:'你愿意为一个目标坚持多久？', options:[
+      {label:'A',text:'几周就放弃了',score:1},{label:'B',text:'能坚持几个月',score:2},
+      {label:'C',text:'1-2年没问题',score:3},{label:'D',text:'3-5年持续投入',score:4},
+      {label:'E',text:'十年如一日地坚持',score:5}]},
+  { text:'你怎样看待"面子消费"？', options:[
+      {label:'A',text:'为面子花钱是必须的',score:1},{label:'B',text:'重要场合要撑场面',score:2},
+      {label:'C',text:'适可而止量力而行',score:3},{label:'D',text:'不太在意实用就好',score:4},
+      {label:'E',text:'完全不在意舒服最重要',score:5}]},
+  { text:'你是否有定期复盘的习惯？', options:[
+      {label:'A',text:'从不复盘',score:1},{label:'B',text:'偶尔想起来会复盘',score:2},
+      {label:'C',text:'每月简单回顾一下',score:3},{label:'D',text:'每周都会复盘',score:4},
+      {label:'E',text:'每日复盘并写反思日记',score:5}]},
+  { text:'你的英语水平如何？', options:[
+      {label:'A',text:'基本不会全靠翻译',score:1},{label:'B',text:'能看懂简单英文',score:2},
+      {label:'C',text:'能阅读英文资讯',score:3},{label:'D',text:'听说读写都比较流利',score:4},
+      {label:'E',text:'英语和母语一样好',score:5}]},
+  { text:'你如何看待"试错"？', options:[
+      {label:'A',text:'尽量少犯错才是聪明的',score:1},{label:'B',text:'犯错很正常但会自责',score:2},
+      {label:'C',text:'犯错是学习的一部分',score:3},{label:'D',text:'快速试错是一种策略',score:4},
+      {label:'E',text:'不犯错说明不够努力',score:5}]},
+  { text:'你每天花在社交媒体上的时间？', options:[
+      {label:'A',text:'5小时以上刷到停不下来',score:1},{label:'B',text:'2-4小时',score:2},
+      {label:'C',text:'1-2小时',score:3},{label:'D',text:'30分钟到1小时',score:4},
+      {label:'E',text:'几乎不刷只用沟通',score:5}]},
+  { text:'你是否有明确的"偶像/导师"？', options:[
+      {label:'A',text:'没有，我自己就是最好的',score:1},{label:'B',text:'有佩服的人但没深入学',score:2},
+      {label:'C',text:'有学习对象但联系不上',score:3},{label:'D',text:'有导师定期指导交流',score:4},
+      {label:'E',text:'多个导师在不同领域学习',score:5}]},
+  { text:'你如何看待高强度工作？', options:[
+      {label:'A',text:'坚决不接受生活比工作重要',score:1},{label:'B',text:'偶尔可以但不能长期',score:2},
+      {label:'C',text:'为了高薪可以接受',score:3},{label:'D',text:'愿意为了目标拼命干',score:4},
+      {label:'E',text:'成功需要付出200%努力',score:5}]},
+  { text:'你的钱主要花在哪里？', options:[
+      {label:'A',text:'吃喝玩乐买衣服',score:1},{label:'B',text:'房租日常开销就差不多了',score:2},
+      {label:'C',text:'基本生活+少量投资自己',score:3},{label:'D',text:'投资学习和理财占大比例',score:4},
+      {label:'E',text:'大部分用于投资和创业',score:5}]},
+  { text:'你能接受的最远通勤时间是？', options:[
+      {label:'A',text:'15分钟以内',score:1},{label:'B',text:'30分钟以内',score:2},
+      {label:'C',text:'1小时以内',score:3},{label:'D',text:'1-2小时可以接受',score:4},
+      {label:'E',text:'为好工作2小时以上也愿意',score:5}]},
+  { text:'你是否有公开演讲/表达的经历？', options:[
+      {label:'A',text:'非常害怕在公众面前说话',score:1},{label:'B',text:'勉强能说但很紧张',score:2},
+      {label:'C',text:'可以正常表达',score:3},{label:'D',text:'喜欢演讲且经常做分享',score:4},
+      {label:'E',text:'上台演讲是我的强项',score:5}]},
+  { text:'你对"退休"的看法是？', options:[
+      {label:'A',text:'想早点退休躺平',score:1},{label:'B',text:'正常到60岁退休',score:2},
+      {label:'C',text:'争取提前退休享受生活',score:3},{label:'D',text:'提前退休但继续做有意义的事',score:4},
+      {label:'E',text:'不会退休工作就是乐趣',score:5}]},
+  { text:'最后一题：你相信这个测试吗？', options:[
+      {label:'A',text:'完全不信就是玩玩',score:1},{label:'B',text:'图个乐不太当真',score:2},
+      {label:'C',text:'半信半疑有点参考价值',score:3},{label:'D',text:'相信反映了一部分真实',score:4},
+      {label:'E',text:'非常相信结果会激励我',score:5}]},
+];
+
+/* =============================================================
+   应用状态
+   ============================================================= */
+const state = { currentQ:0, answers:new Array(QUESTIONS.length).fill(null), isTransitioning:false };
+const $ = id => document.getElementById(id);
+
+/* =============================================================
+   页面切换
+   ============================================================= */
+function showPage(id) {
+  ['page-start','page-quiz','page-result'].forEach(p => document.getElementById(p).classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top:0 });
+}
+
+/* =============================================================
+   初始化
+   ============================================================= */
+(function init(){
+  $('test-title').textContent = TEST_TITLE;
+  $('test-subtitle').textContent = TEST_SUBTITLE;
+  $('info-total-q').textContent = QUESTIONS.length;
+})();
+
+/* =============================================================
+/* =============================================================
+   密匙验证 → 开始答题
+   ============================================================= */
+function handleStart(){
+  const key = SECRET_KEY;
+  // 密匙为空则直接放行
+  if(!key) { startQuiz(); return; }
+  const input = $('secret-input').value.trim();
+  const errEl = $('key-error');
+  if(input !== key){
+    errEl.textContent = '🔒 密匙错误，请重试';
+    errEl.classList.add('show');
+    $('secret-input').focus();
+    return;
+  }
+  errEl.classList.remove('show');
+  startQuiz();
+}
+
+/* =============================================================
+  开始答题
+   ============================================================= */
+ function startQuiz(){
+  // 清除密匙输入
+  if($('secret-input')) $('secret-input').value = '';
+  state.currentQ = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.isTransitioning = false;
+  showPage('page-quiz');
+  renderQuestion();
+}
+
+/* =============================================================
+   渲染当前题目
+   ============================================================= */
+function renderQuestion(){
+  const idx = state.currentQ, q = QUESTIONS[idx], total = QUESTIONS.length;
+  const pct = Math.round((idx / total) * 100);
+  $('progress-label').textContent = `第 ${idx+1} / ${total} 题`;
+  $('progress-pct').textContent = `${pct}%`;
+  $('progress-fill').style.width = `${pct}%`;
+
+  $('q-number').textContent = `第 ${idx+1} 题`;
+  $('q-text').textContent = q.text;
+
+  const list = $('q-options');
+  list.innerHTML = '';
+  const labels = ['A','B','C','D','E'];
+  q.options.forEach((opt,i)=>{
+    const li = document.createElement('li');
+    li.className = 'option-item';
+    if(state.answers[idx] === opt.score) li.classList.add('selected');
+    li.innerHTML = `<span class="option-label">${labels[i]}</span><span>${opt.text}</span>`;
+    li.dataset.score = opt.score;
+    li.addEventListener('click', ()=>selectOption(li, opt.score));
+    list.appendChild(li);
+  });
+  // 重触发动画
+  const card = $('question-card');
+  card.style.animation = 'none'; void card.offsetHeight;
+  card.style.animation = 'fadeSlideIn 0.5s ease';
+}
+
+/* =============================================================
+   选择选项 → 自动记录 → 延迟跳转
+   ============================================================= */
+function selectOption(el, score){
+  if(state.isTransitioning) return;
+  const idx = state.currentQ;
+  document.querySelectorAll('#q-options .option-item').forEach(item=>item.classList.remove('selected'));
+  el.classList.add('selected');
+  state.answers[idx] = score;
+
+  if(idx === QUESTIONS.length-1){
+    state.isTransitioning = true;
+    $('progress-pct').textContent = '100%';
+    $('progress-fill').style.width = '100%';
+    setTimeout(showResult, 600);
+    return;
+  }
+  state.isTransitioning = true;
+  setTimeout(()=>{ state.currentQ++; state.isTransitioning=false; renderQuestion(); }, 400);
+}
+
+/* =============================================================
+   计算结果
+   ============================================================= */
+function showResult(){
+  const rawTotal = state.answers.reduce((s,v)=>s+(v||1), 0);
+  const minRaw = QUESTIONS.length * 1;
+  const maxRaw = QUESTIONS.length * 5;
+  const normalized = Math.round((rawTotal - minRaw) / (maxRaw - minRaw) * 40);
+  let tier = RESULT_TIERS.find(t => normalized>=t.min && normalized<=t.max);
+  if(!tier) tier = RESULT_TIERS[RESULT_TIERS.length-1];
+
+  $('r-emoji').textContent = tier.emoji;
+  $('r-age').textContent = tier.age;
+  $('r-title').textContent = tier.title;
+  $('r-desc').textContent = tier.desc;
+  $('r-score').textContent = normalized;
+  $('r-tier-label').textContent = tier.title;
+
+  const list = $('analysis-list');
+  list.innerHTML = '';
+  tier.analyses.forEach(a=>{
+    const div = document.createElement('div');
+    div.className = 'analysis-item';
+    div.innerHTML = `<span class="dim-icon">${a[0]}</span><div class="dim-content"><div class="dim-name">${a[1]}</div><div class="dim-text">${a[2]}</div></div>`;
+    list.appendChild(div);
+  });
+
+  showPage('page-result');
+  fireConfetti();
+}
+
+/* =============================================================
+   飘落图标庆祝特效
+   ============================================================= */
+function fireConfetti(){
+  const icons = ['💰','🏆','✨','🎉','🍀','💎','👑','🌟','🔥','🎊'];
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+  for(let i=0; i<60; i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.textContent = icons[i%icons.length];
+    p.style.left = Math.random()*100+'%';
+    p.style.fontSize = (16+Math.random()*18)+'px';
+    p.style.animationDuration = (2.5+Math.random()*3)+'s';
+    p.style.animationDelay = Math.random()*2+'s';
+    container.appendChild(p);
+  }
+  setTimeout(()=>{ if(container.parentNode) container.parentNode.removeChild(container); }, 8000);
+}
+
+/* =============================================================
+   重新测试
+   ============================================================= */
+function restartQuiz(){
+  state.currentQ = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.isTransitioning = false;
+  $('progress-fill').style.width = '0%';
+  $('progress-pct').textContent = '0%';
+  showPage('page-start');
+}
+</script>
+</body>
+</html>
